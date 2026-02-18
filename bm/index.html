@@ -1,0 +1,1683 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHYANY WATER CARE | RO Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(180deg, #eefbff 0%, #d9f5ff 45%, #c5ebff 100%);
+            color: #0d3f63;
+            overflow-x: hidden;
+        }
+
+        /* ===== LOADER ===== */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader-video {
+            width: 280px;
+            height: 280px;
+            object-fit: contain;
+            animation: fadeInLogo 1s ease;
+        }
+
+        @keyframes loadLine {
+            to {
+                width: 300px;
+            }
+        }
+
+        @keyframes fadeInLogo {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== VIDEO BACKGROUND ===== */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+            filter: brightness(0.72);
+        }
+
+        .overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 35% 18%, rgba(126, 219, 255, 0.32), rgba(224, 246, 255, 0.72));
+            z-index: -2;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(188, 229, 247, 0.58) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: heroFadeIn 1.2s ease forwards;
+            animation-delay: 2.8s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-logo {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 8px 25px rgba(0, 198, 251, 0.45));
+            animation: logoFloat 3s ease-in-out infinite;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 198, 251, 0.35);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .hero-logo:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(0, 198, 251, 0.5);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes heroFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #0aa8df, #0086c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 26px rgba(22, 170, 224, 0.28);
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #1c5c84;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: #1698d1;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #26b8ea, #008fd2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #008fd2, #6bd8ff);
+            z-index: -1;
+            transition: 0.4s;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(44, 182, 236, 0.42);
+        }
+
+        /* ===== SCROLL DOWN ANIMATION ===== */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .scroll-down span {
+            display: block;
+            width: 11px;
+            height: 16px;
+            background: linear-gradient(180deg, #90e7ff, #1eaadf);
+            border-radius: 55% 55% 70% 70%;
+            margin: 0 auto;
+            box-shadow: 0 0 12px rgba(58, 192, 241, 0.5);
+            animation: waterDropFall 1.4s ease-in-out infinite;
+        }
+
+        .scroll-down span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .scroll-down span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes waterDropFall {
+            0% {
+                transform: translateY(-3px) scale(0.8);
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(18px) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .section {
+            padding: 100px 10%;
+        }
+
+        #home,
+        #services,
+        #features,
+        #contact,
+        #book {
+            scroll-margin-top: 95px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #1eb0e7, #017bb5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section .section-desc {
+            color: #28658a;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-about,
+        .services-description {
+            max-width: 820px;
+            margin: 14px auto 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(117, 210, 249, 0.45);
+            color: #1f648c;
+            line-height: 1.7;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            position: relative;
+            height: 380px;
+            background: rgba(255, 255, 255, 0.58);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(25px);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 20px 45px rgba(19, 110, 154, 0.18);
+            overflow: hidden;
+            border: 1px solid rgba(138, 220, 255, 0.52);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 26px 48px rgba(40, 164, 221, 0.28);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .card:hover::before {
+            left: 150%;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            transform: translateZ(30px);
+            filter: drop-shadow(0 10px 20px rgba(0, 234, 255, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: translateZ(30px) scale(1.1);
+        }
+
+        .card h3 {
+            color: #118fc4;
+            transform: translateZ(40px);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            transform: translateZ(30px);
+            color: #2c678b;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .card p::before {
+            content: "About & Description:";
+            display: block;
+            font-weight: 600;
+            color: #0f91c7;
+            margin-bottom: 5px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: linear-gradient(180deg, rgba(96, 194, 235, 0.16), rgba(255, 255, 255, 0.38));
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(117, 210, 249, 0.46);
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 234, 255, 0.2);
+            border-color: rgba(0, 234, 255, 0.3);
+        }
+
+        .contact-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .contact-card h4 {
+            color: #108fc5;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: #2d678a;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .contact-card a {
+            color: #0f5c87;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: #0b8ec4;
+            text-shadow: 0 0 12px rgba(71, 191, 240, 0.45);
+        }
+
+        .contact-cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .contact-cta h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #0d587f;
+        }
+
+        .contact-cta p {
+            color: #2d6a8f;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== BOOKING SECTION ===== */
+        .booking-section {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(123, 206, 245, 0.22));
+        }
+
+        .form-box {
+            max-width: 580px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.74);
+            padding: 45px;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 22px 42px rgba(33, 130, 173, 0.24);
+            border: 1px solid rgba(117, 210, 249, 0.46);
+        }
+
+        .form-box h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #108fc5;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(125, 208, 245, 0.6);
+            background: rgba(255, 255, 255, 0.82);
+            color: #124f73;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-box input:focus,
+        .form-box select:focus,
+        .form-box textarea:focus {
+            border-color: #1ca8de;
+            box-shadow: 0 0 15px rgba(48, 177, 229, 0.26);
+        }
+
+        .form-box select {
+            cursor: pointer;
+        }
+
+        .form-box select option {
+            background: #ffffff;
+        }
+
+        .form-box textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-box button {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #26b8ea, #008fd2);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .form-box button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(44, 182, 236, 0.38);
+        }
+
+        /* ===== POPUP ===== */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(45deg, #26b8ea, #008fd2);
+            padding: 35px 55px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.5s ease;
+            z-index: 1000;
+            box-shadow: 0 18px 40px rgba(44, 182, 236, 0.38);
+        }
+
+        .popup.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-item {
+            text-align: center;
+            min-height: 170px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.58);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-8px);
+            background: rgba(114, 213, 250, 0.35);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h4 {
+            color: #0f91c7;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #2f6c8f;
+            font-size: 0.9rem;
+        }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            font-size: 26px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 0 0 25px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ===== SERVICE POPUP MODAL ===== */
+        .service-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(46, 138, 176, 0.32);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 24px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .service-popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .service-popup {
+            background: linear-gradient(135deg, rgba(239, 250, 255, 0.96), rgba(205, 238, 252, 0.96));
+            border-radius: 30px;
+            padding: 45px;
+            max-width: 500px;
+            width: 90%;
+            max-height: min(88vh, 760px);
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.5) translateY(50px);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 22px 55px rgba(57, 172, 222, 0.28),
+                0 0 45px rgba(76, 181, 230, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+            border: 1px solid rgba(109, 202, 240, 0.45);
+            text-align: center;
+        }
+
+        .service-popup-overlay.active .service-popup {
+            transform: scale(1) translateY(0);
+        }
+
+        .service-popup-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(109, 202, 240, 0.45);
+            color: #1b668e;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .service-popup-close:hover {
+            background: rgba(160, 225, 250, 0.6);
+            transform: rotate(90deg);
+            border-color: #1b9ed5;
+            color: #1b9ed5;
+        }
+
+        .service-popup-image {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 15px 30px rgba(0, 234, 255, 0.4));
+            animation: floatImage 3s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .service-popup h3 {
+            font-size: 2rem;
+            color: #0f91c7;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(39, 170, 223, 0.3);
+        }
+
+        .service-popup p {
+            color: #29688b;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .popup-line {
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .popup-line strong {
+            color: #0f91c7;
+            margin-right: 6px;
+        }
+
+        .service-popup .btn {
+            padding: 16px 45px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(214, 241, 253, 0.9);
+            border-top: 1px solid rgba(106, 200, 238, 0.45);
+        }
+
+        footer .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        footer .contact-info a {
+            color: #0e88bf;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer .contact-info a:hover {
+            color: #0f6f9d;
+            text-shadow: 0 0 12px rgba(56, 178, 229, 0.45);
+        }
+
+        footer p {
+            color: #2f6b8e;
+            font-size: 0.95rem;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(236, 249, 255, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(103, 200, 239, 0.45);
+        }
+
+        .navbar.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #1eb0e7, #017bb5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #135a81;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1ca8de;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #1ca8de;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: linear-gradient(45deg, #22b4e8, #0289c8);
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(34, 180, 232, 0.35);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #1ca8de;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        @media(max-width:768px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(235, 249, 255, 0.97);
+                padding: 20px;
+                gap: 20px;
+                transform: translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:768px) {
+
+            /* Loader Responsive */
+            #loader {
+                padding: 20px;
+            }
+
+            .logo-text {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+                text-align: center;
+                padding: 0 10px;
+                word-wrap: break-word;
+                max-width: 100%;
+            }
+
+            .water-line {
+                margin-top: 25px;
+            }
+
+            @keyframes loadLine {
+                to {
+                    width: 200px;
+                }
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section {
+                padding: 70px 5%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                height: auto;
+                min-height: 350px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .feature-item {
+                min-height: 150px;
+                padding: 20px;
+            }
+
+            .kent-stage {
+                min-height: 320px;
+                padding: 30px 15px;
+            }
+
+            .kent-image {
+                width: min(78vw, 290px);
+            }
+        }
+
+        /* Extra small devices */
+        @media(max-width:480px) {
+            .logo-text {
+                font-size: 1.4rem;
+                letter-spacing: 1px;
+            }
+
+            @keyframes loadLine {
+                to {
+                    width: 150px;
+                }
+            }
+
+            .water-line {
+                margin-top: 20px;
+                height: 3px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Portrait orientation specific */
+        @media(orientation:portrait) and (max-height:700px) {
+            #loader {
+                padding: 15px;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            .water-line {
+                margin-top: 15px;
+            }
+        }
+
+        /* Portrait layout tuning for phones/tablets */
+        @media (orientation: portrait) and (max-width: 900px) {
+            .hero {
+                min-height: 100svh;
+                padding: 110px 18px 70px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 11vw, 3rem);
+                line-height: 1.12;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .hero .tagline {
+                font-size: 0.95rem;
+                margin-bottom: 24px;
+            }
+
+            .scroll-down {
+                bottom: 18px;
+            }
+
+            .section {
+                padding: 62px 5%;
+            }
+
+            .section-header {
+                margin-bottom: 42px;
+            }
+
+            .section h2 {
+                font-size: clamp(1.7rem, 8.5vw, 2.2rem);
+            }
+
+            .cards {
+                gap: 20px;
+            }
+
+            .card {
+                padding: 22px;
+                border-radius: 18px;
+                min-height: 320px;
+            }
+
+            .contact-grid,
+            .features {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .contact-card {
+                padding: 24px 18px;
+            }
+
+            .form-box {
+                padding: 28px 18px;
+                border-radius: 18px;
+            }
+
+            .service-popup {
+                width: min(94vw, 500px);
+                max-height: 84vh;
+                padding: 26px 16px;
+                border-radius: 18px;
+            }
+
+            .service-popup-image {
+                width: 130px;
+                height: 130px;
+                margin-bottom: 14px;
+            }
+
+            .service-popup h3 {
+                font-size: 1.3rem;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+            }
+
+            .service-popup p {
+                font-size: 0.95rem;
+                margin-bottom: 14px;
+            }
+
+            .popup-line {
+                font-size: 0.92rem;
+                margin-bottom: 10px;
+            }
+
+            .whatsapp {
+                right: 14px;
+                bottom: 14px;
+                width: 52px;
+                height: 52px;
+                font-size: 22px;
+            }
+        }
+
+        /* Landscape on mobile - ensure it fits */
+        @media(max-height:500px) and (orientation:landscape) {
+            #loader {
+                flex-direction: row;
+                gap: 30px;
+            }
+
+            .logo-text {
+                font-size: 1.8rem;
+            }
+
+            .water-line {
+                margin-top: 0;
+                height: 4px;
+            }
+
+            @keyframes loadLine {
+                to {
+                    width: 150px;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="nav-logo">DHYANY WATER CARE</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#book">Book Now</a></li>
+            <li><button class="nav-btn" onclick="toggleLanguage()" id="langBtn">ગુજરાતી</button></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Loader -->
+    <div id="loader">
+        <video class="loader-video" autoplay muted loop playsinline>
+            <source src="logo.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <!-- Video Background -->
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="https://cdn.coverr.co/videos/coverr-clear-water-1573/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="logo.png" alt="DHYANY WATER CARE Logo" class="hero-logo">
+            <h1>DHYANY WATER CARE</h1>
+            <p class="subtitle">RO Service Solutions</p>
+            <p class="tagline">Industrial | Commercial | Domestic</p>
+            <button class="btn"
+                onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore
+                Services</button>
+        </div>
+        <div class="scroll-down" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </section>
+
+
+    <section class="section" id="services">
+        <div class="section-header reveal">
+            <h2>Our Services</h2>
+            <p class="section-desc">Professional RO solutions tailored to your needs with expert technicians and premium
+                quality service.</p>
+
+        </div>
+
+        <div class="cards">
+            <div class="card reveal">
+                <img src="12-removebg-preview.png" alt="Industrial RO" class="card-image">
+                <h3>SMART RO</h3>
+                <p>Advanced water treatment plants with comprehensive servicing, maintenance, and optimal performance
+                    solutions for large-scale operations.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="15-removebg-preview.png" alt="Commercial RO" class="card-image">
+                <h3>Automatic DM Plant 10*54</h3>
+                <p>Specialized solutions for hotels, hospitals, offices, and restaurants ensuring pure water supply for
+                    all commercial needs.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="18-removebg-preview.png" alt="Domestic RO" class="card-image">
+                <h3>Community Softener</h3>
+                <p>Home water purifiers repair, filter replacement, and annual maintenance contracts for clean drinking
+                    water at home.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="21-removebg-preview.png" alt="Installation" class="card-image">
+                <h3>TRADITIONAL PUMP</h3>
+                <p>Expert installation of RO systems with proper pipeline setup, tank configuration, and
+                    post-installation testing.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="13-removebg-preview.png" alt="RO Membrane" class="card-image">
+                <h3>100 LPH RO With 4021-Pro</h3>
+                <p>High-quality membrane replacement and cleaning services for optimal filtration performance.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="14-removebg-preview.png" alt="UV Filter" class="card-image">
+                <h3>Softener With Sand Filter</h3>
+                <p>Ultraviolet water purification systems for bacteria and virus elimination.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="16-removebg-preview.png" alt="UF Membrane" class="card-image">
+                <h3>todi - Cooler</h3>
+                <p>Ultrafiltration membrane services for superior water quality without chemicals.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="17-removebg-preview.png" alt="Water Softener" class="card-image">
+                <h3>Raindrop Water Softener</h3>
+                <p>Industrial and commercial water softening solutions to remove hard water minerals.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="19-removebg-preview.png" alt="Filter Change" class="card-image">
+                <h3>Raindrop Commercial Plant</h3>
+                <p>Original filter cartridges and regular replacement services for continuous pure water.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="20-removebg-preview.png" alt="Pump Service" class="card-image">
+                <h3>Salt Tablet</h3>
+                <p>Expert repair and maintenance for all types of water pumps and pressure systems.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="22-removebg-preview.png" alt="Tank Cleaning" class="card-image">
+                <h3>Raindrop 50LPH RO</h3>
+                <p>Professional cleaning of water tanks, overhead tanks, and storage reservoirs.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="23-removebg-preview.png" alt="Piping" class="card-image">
+                <h3>Automatic UF</h3>
+                <p>Complete pipeline installation, repair, and maintenance for RO systems.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="24-removebg-preview.png" alt="Faucet" class="card-image">
+                <h3>Todi-I SS 25 Lph</h3>
+                <p>Premium faucet installation and repair services with variety of designs available.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="25-removebg-preview.png" alt="Aquaguard" class="card-image">
+                <h3>Water Softener BFT</h3>
+                <p>Authorized service for Aquaguard brand water purifiers and RO systems.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="26-removebg-preview.png" alt="Kent" class="card-image">
+                <h3> Gravity Based UF Water Purifier</h3>
+                <p>Installation, cleaning, leak-check and full maintenance service for gravity UF units.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="27-removebg-preview.png" alt="Livpure" class="card-image">
+                <h3>Twin Tank Softener</h3>
+                <p>Professional servicing for Livpure RO systems with genuine spare parts.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="28-removebg-preview.png" alt="Pureit" class="card-image">
+                <h3>Water Softener</h3>
+                <p>Complete maintenance solutions for Pureit water purifiers.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="29-removebg-preview.png" alt="Blue Star" class="card-image">
+                <h3>AUTO BOOSTER PUMP</h3>
+                <p>Authorized service center for Blue Star water cooling and purification systems.</p>
+            </div>
+
+            <div class="card reveal">
+                <img src="30-removebg-preview.png" alt="Hitman" class="card-image">
+                <h3>Raindrop 150.LPH RO PLANT</h3>
+                <p>Specialized repair and maintenance for Hitman RO water purifiers.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="features reveal">
+            <div class="feature-item">
+                <div class="feature-icon">🔧</div>
+                <h4>Expert Technicians</h4>
+                <p>Certified professionals</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h4>Quick Service</h4>
+                <p>Same day response</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <h4>Warranty</h4>
+                <p>Quality guaranteed</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📞</div>
+                <h4>24/7 Support</h4>
+                <p>Always available</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Popup Modal -->
+    <div class="service-popup-overlay" id="servicePopupOverlay">
+        <div class="service-popup">
+            <div class="service-popup-close" onclick="closeServicePopup()">&times;</div>
+            <img src="" alt="Service Image" class="service-popup-image" id="popupImage">
+            <h3 id="popupTitle"></h3>
+            <p class="popup-line"><strong>Description:</strong><span id="popupAbout"></span></p>
+            <p class="popup-line"><strong>About:</strong><span id="popupDescription"></span></p>
+            <button class="btn"
+                onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'}); closeServicePopup();">
+                Book This Service
+            </button>
+        </div>
+    </div>
+
+    <!-- Service Details Data -->
+    <script>
+        /* ===== SERVICE DETAILS DATA ===== */
+        const serviceDetails = {
+            "SMART RO": {
+                description: "Model\tORG SMART RO (UTS) Purification\t15 Liter/Hour Max\t75 Liter / Day Storage Capacity\t8 Liter Inlet Water Pressure\t0.3 (min) - 2.2 (max) kg/cm2 Input Voltage\t100-280 V AC (50 Hz) Operating Voltage\t24 V DC Product Dimension\tL 350 x W 180 x H 450 Box Dimension \tL 365 x W 290 x H 280 Gross Weight\t9.600 Kg Net Weight\t8.750 Kg. Installation Type \tWall Mount and UTS",
+                about: "Our SMART RO systems utilize cutting-edge membrane technology to deliver superior water purification. Perfect for factories, manufacturing units, and large residential complexes. Features include automatic flush, digital monitoring, and energy-efficient operation."
+            }, 
+            "Automatic DM Plant 10*54": {
+                description: "Specialized solutions for hotels, hospitals, offices, and restaurants ensuring pure water supply for all commercial needs.",
+                about: "Deionization (DM) plants remove all ionized salts and minerals from water. Ideal for laboratories, pharmaceutical companies, and food processing units. Our 10*54 model offers high flow rate with minimal maintenance requirements."
+            },
+            "Community Softener": {
+                description: "Home water purifiers repair, filter replacement, and annual maintenance contracts for clean drinking water at home.",
+                about: "Community water softeners serve multiple households by removing hardness-causing minerals like calcium and magnesium. Reduces scale buildup in pipes and appliances, extending their lifespan while providing softer water for bathing and cleaning."
+            },
+            "TRADITIONAL PUMP": {
+                description: "Expert installation of RO systems with proper pipeline setup, tank configuration, and post-installation testing.",
+                about: "Traditional centrifugal pumps are reliable and cost-effective for water transfer applications. Suitable for borewells, sumps, and overhead tanks. We offer installation, repair, and maintenance services for all pump types."
+            },
+            "100 LPH RO With 4021-Pro": {
+                description: "High-quality membrane replacement and cleaning services for optimal filtration performance.",
+                about: "The 100 LPH RO with 4021-Pro membrane delivers consistent pure water output for small offices and households. Features include automatic shut-off, built-in pressure gauge, and high-rejection membrane for superior water quality."
+            },
+            "Softener With Sand Filter": {
+                description: "Ultraviolet water purification systems for bacteria and virus elimination.",
+                about: "Combination of sand filter and water softener provides comprehensive water treatment. The sand filter removes sediments and particles, while the softener handles hard water minerals. Ideal for industrial and commercial applications."
+            },
+            "todi - Cooler": {
+                description: "Ultrafiltration membrane services for superior water quality without chemicals.",
+                about: "Todi Coolers are designed for efficient cooling in commercial spaces. Features include eco-friendly refrigerant, automatic temperature control, and low power consumption. Perfect for offices, shops, and small warehouses."
+            },
+            "Raindrop Water Softener": {
+                description: "Industrial and commercial water softening solutions to remove hard water minerals.",
+                about: "Raindrop water softeners use ion-exchange technology to remove hardness minerals. Prevents scale formation in boilers, cooling towers, and pipeline systems. Available in various capacities to meet different industrial requirements."
+            },
+            "Raindrop Commercial Plant": {
+                description: "Original filter cartridges and regular replacement services for continuous pure water.",
+                about: "Raindrop commercial RO plants are designed for hotels, hospitals, and large establishments. Features include multi-stage filtration, UV sterilization, and automatic operations. We provide genuine filter cartridges and annual maintenance contracts."
+            },
+            "Salt Tablet": {
+                description: "Expert repair and maintenance for all types of water pumps and pressure systems.",
+                about: "High-purity salt tablets for water softeners and industrial applications. Ensures efficient regeneration of resin beads in softeners. Available in bulk quantities with free delivery within service area."
+            },
+            "Raindrop 50LPH RO": {
+                description: "Professional cleaning of water tanks, overhead tanks, and storage reservoirs.",
+                about: "Compact 50 LPH RO system perfect for small offices and households. Features include compact design, easy installation, and low maintenance. Removes harmful contaminants while retaining essential minerals."
+            },
+            "Automatic UF": {
+                description: "Complete pipeline installation, repair, and maintenance for RO systems.",
+                about: "Ultrafiltration (UF) systems provide physical filtration through hollow fiber membranes. Removes bacteria, viruses, and suspended solids without chemicals. Ideal for preprocessing before RO systems."
+            },
+            "Todi-I SS 25 Lph": {
+                description: "Premium faucet installation and repair services with variety of designs available.",
+                about: "Stainless steel 25 LPH water cooler with instant cooling technology. Features include SS304 body, LED display, and hot/cold water options. Perfect for offices, schools, and commercial establishments."
+            },
+            "Water Softener BFT": {
+                description: "Authorized service for Aquaguard brand water purifiers and RO systems.",
+                about: "BFT (Brine Float Technology) water softeners offer efficient hardness removal with minimal salt consumption. Automatic regeneration cycle ensures continuous soft water supply. Suitable for residential and light commercial use."
+            },
+            " Gravity Based UF Water Purifier": {
+                description: "Installation, cleaning, leak-check and full maintenance service for gravity UF units.",
+                about: "Gravity-based UF purifiers use hollow fiber membranes to filter water without electricity. Ideal for areas with irregular power supply. Removes bacteria and protozoa while retaining essential minerals."
+            },
+            "Twin Tank Softener": {
+                description: "Professional servicing for Livpure RO systems with genuine spare parts.",
+                about: "Twin tank softeners provide continuous soft water supply with overlapping regeneration cycles. One tank remains online while the other regenerates. Perfect for applications requiring uninterrupted soft water."
+            },
+            "Water Softener": {
+                description: "Complete maintenance solutions for Pureit water purifiers.",
+                about: "Standard water softeners use ion-exchange process to remove hardness minerals. Available in manual and automatic variants. Prevents scale buildup and extends the life of water heating appliances."
+            },
+            "AUTO BOOSTER PUMP": {
+                description: "Authorized service center for Blue Star water cooling and purification systems.",
+                about: "Automatic booster pumps maintain consistent water pressure in RO systems. Features include automatic on/off, dry-run protection, and quiet operation. Essential for multi-story buildings and low-pressure areas."
+            },
+            "Raindrop 150.LPH RO PLANT": {
+                description: "Specialized repair and maintenance for Hitman RO water purifiers.",
+                about: "Industrial-grade 150 LPH RO plant for large commercial applications. Features include pre-filtration, membrane protection, and automatic flush system. Suitable for hospitals, hotels, and manufacturing units."
+            }
+        };
+    </script>
+    <script src="javascript.js"></script>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-header reveal">
+            <h2>Contact Us</h2>
+            <p class="section-desc">Get in touch with us for any queries or to book a service. We're here to help!</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card reveal">
+                <span class="icon">📞</span>
+                <h4>Call Us</h4>
+                <p><a href="tel:+918401701462">+918401701462</a></p>
+                <p>Available 24/7 for emergencies</p>
+            </div>
+
+            <div class="contact-card reveal">
+                <span class="icon">📧</span>
+                <h4>Email Us</h4>
+                <p><a href="mailto:sutharmitul699@gmail.com">sutharmitul699@gmail.com</a></p>
+                <p>We reply within 24 hours</p>
+            </div>
+
+            <div class="contact-card reveal">
+                <span class="icon">🕐</span>
+                <h4>Business Hours</h4>
+                <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
+            </div>
+
+            <div class="contact-card reveal">
+                <span class="icon">📍</span>
+                <h4>Service Area</h4>
+                <p>Serving all major areas</p>
+                <p>Industrial, Commercial & Domestic</p>
+            </div>
+        </div>
+
+        <div class="contact-cta reveal">
+            <h3>Ready to Get Started?</h3>
+            <p>Contact us today for a free consultation and quote!</p>
+            <button class="btn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book
+                Now</button>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking-section" id="book">
+        <div class="section-header reveal">
+            <h2>Book Your Service</h2>
+            <p class="section-desc">Fill the form below and our team will contact you shortly.</p>
+        </div>
+
+        <div class="form-box reveal">
+            <h3>Request Service</h3>
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="tel" id="mobile" placeholder="Mobile Number" required>
+            <select id="service">
+                <option value="">Select Service Type</option>
+                <option>Industrial RO</option>
+                <option>Commercial RO</option>
+                <option>Domestic RO</option>
+                <option>Installation</option>
+                <option>Annual Maintenance</option>
+            </select>
+            <input type="text" id="address" placeholder="Address" required>
+            <textarea id="problem" placeholder="Problem Details" rows="4"></textarea>
+            <button onclick="sendToWhatsApp()">Submit Booking Request</button>
+        </div>
+    </section>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">Booking Submitted Successfully!</div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="contact-info">
+            <a href="tel:+918401701462">📞 +918401701462</a>
+            <a href="mailto:sutharmitul699@gmail.com">📧 sutharmitul699@gmail.com</a>
+        </div>
+        <p>Mitul P. Suthar RO Service.</p>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/918401701462" class="whatsapp" target="_blank">💬</a>
+
+    <script>
+        /* Loader */
+        window.addEventListener("load", function () {
+            setTimeout(() => {
+                const loader = document.getElementById("loader");
+                loader.style.opacity = "0";
+                loader.style.transition = "1s ease";
+                setTimeout(() => {
+                    loader.style.display = "none";
+                }, 1000);
+            }, 6000);
+        });
+
+        /* Popup Function */
+        function showPopup() {
+            const popup = document.getElementById("popup");
+            popup.classList.add("active");
+            setTimeout(() => {
+                popup.classList.remove("active");
+            }, 3500);
+        }
+
+        /* Send to WhatsApp Function */
+        function sendToWhatsApp() {
+            // Get form values
+            const name = document.getElementById("name").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
+            const service = document.getElementById("service").value;
+            const address = document.getElementById("address").value.trim();
+            const problem = document.getElementById("problem").value.trim();
+            const t = window.translateText || ((text) => text);
+
+            // Validate required fields
+            if (!name || !mobile) {
+                alert(t("Please fill in your Name and Mobile Number"));
+                return;
+            }
+
+            if (!service) {
+                alert(t("Please select a Service Type"));
+                return;
+            }
+
+            // Format the WhatsApp message
+            const message = `${t("Name")}: ${name}\n` +
+                `${t("Mobile")}: ${mobile}\n` +
+                `${t("Service Type")}: ${service}\n` +
+                `${t("Address/Details")}: ${address || t("Not provided")}\n` +
+                `${t("Problem Details")}: ${problem || t("Not provided")}\n\n` +
+                `${t("Thank you for booking with us! We will contact you shortly.")}`;
+
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // WhatsApp phone number (without + sign)
+            const phoneNumber = "918401701462";
+
+            // Create WhatsApp URL
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            // Open WhatsApp in a new tab
+            window.open(whatsappUrl, "_blank");
+
+            // Show success popup
+            showPopup();
+
+            // Clear the form
+            document.getElementById("name").value = "";
+            document.getElementById("mobile").value = "";
+            document.getElementById("service").value = "";
+            document.getElementById("address").value = "";
+            document.getElementById("problem").value = "";
+        }
+
+        /* Scroll Reveal Animation */
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        document.addEventListener('DOMContentLoaded', reveal);
+
+        /* 3D Tilt Effect for Cards */
+        const cards = document.querySelectorAll(".card");
+        cards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / 18);
+                const rotateY = ((centerX - x) / 18);
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
+            });
+        });
+    </script>
+
+</body>
+
+</html> 
